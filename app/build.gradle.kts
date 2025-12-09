@@ -3,11 +3,13 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    id("org.jetbrains.kotlin.kapt")
 }
 
 android {
     namespace = "com.runanywhere.startup_hackathon20"
     compileSdk = 36
+
 
     defaultConfig {
         applicationId = "com.runanywhere.startup_hackathon20"
@@ -31,6 +33,7 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+        isCoreLibraryDesugaringEnabled = true
     }
     kotlinOptions {
         jvmTarget = "17"
@@ -46,6 +49,9 @@ dependencies {
     implementation(files("libs/RunAnywhereKotlinSDK-release.aar"))
     // LLM Module (2.12MB) - includes llama.cpp with 7 ARM64 CPU variants
     implementation(files("libs/runanywhere-llm-llamacpp-release.aar"))
+
+    kapt("androidx.room:room-compiler:2.6.1")
+
 
     // Required SDK dependencies (transitive dependencies from AARs)
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
@@ -75,11 +81,11 @@ dependencies {
     implementation("com.squareup.okio:okio:3.9.1")
 
     // AndroidX WorkManager (required by SDK)
-    implementation("androidx.work:work-runtime-ktx:2.10.0")
-
     // AndroidX Room (required by SDK)
-    implementation("androidx.room:room-runtime:2.6.1")
-    implementation("androidx.room:room-ktx:2.6.1")
+    implementation("androidx.room:room-runtime:2.7.0-alpha01")
+    implementation("androidx.room:room-ktx:2.7.0-alpha01")
+    kapt("androidx.room:room-compiler:2.7.0-alpha01")
+
 
     // AndroidX Security (required by SDK)
     implementation("androidx.security:security-crypto:1.1.0-alpha06")
@@ -101,4 +107,36 @@ dependencies {
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+
+    implementation("androidx.core:core-ktx:1.12.0")
+    implementation("androidx.appcompat:appcompat:1.6.1")
+    implementation("com.google.android.material:material:1.11.0")
+    implementation("androidx.constraintlayout:constraintlayout:2.1.4")
+
+    // RecyclerView
+    implementation("androidx.recyclerview:recyclerview:1.3.2")
+
+    // Gson for JSON parsing
+    implementation("com.google.code.gson:gson:2.10.1")
+
+    implementation("androidx.cardview:cardview:1.0.0")
+
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4")
+
+    implementation("com.applandeo:material-calendar-view:1.9.0-rc04")
+
+    implementation("androidx.work:work-runtime-ktx:2.10.0")
+
+    
+
+
+
+
+
+
+
+
+
+
+
 }
